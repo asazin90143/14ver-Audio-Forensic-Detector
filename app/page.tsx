@@ -415,9 +415,9 @@ export default function AudioForensicDetector() {
     <div className="min-h-screen bg-gray-50">
       {/* Header */}
       <div className="text-center py-8 px-4">
-        <h1 className="text-4xl font-bold text-purple-600 mb-2">Audio Forensic Detector</h1>
-        <p className="text-purple-500 text-lg mb-4">Advanced Audio Analysis & Classification System</p>
-        <div className="flex justify-center space-x-2">
+        <h1 className="text-3xl md:text-4xl font-bold text-purple-600 mb-2 leading-tight">Audio Forensic Detector</h1>
+        <p className="text-purple-500 text-base md:text-lg mb-4">Advanced Audio Analysis & Classification System</p>
+        <div className="flex flex-wrap justify-center gap-2">
           <Badge variant="secondary" className="bg-orange-100 text-orange-800 border-orange-200">
             Local Mode
           </Badge>
@@ -434,11 +434,10 @@ export default function AudioForensicDetector() {
             <button
               key={tab}
               onClick={() => setActiveTab(tab)}
-              className={`px-6 py-3 rounded-lg font-medium transition-all ${
-                activeTab === tab
-                  ? "bg-purple-600 text-white shadow-lg"
-                  : "bg-white text-gray-600 hover:bg-gray-100 border border-gray-200"
-              }`}
+              className={`px-6 py-3 rounded-lg font-medium transition-all ${activeTab === tab
+                ? "bg-purple-600 text-white shadow-lg"
+                : "bg-white text-gray-600 hover:bg-gray-100 border border-gray-200"
+                }`}
             >
               {tab}
             </button>
@@ -485,11 +484,10 @@ export default function AudioForensicDetector() {
                 <Button
                   onClick={isRecording ? stopRecording : startRecording}
                   disabled={!checkMicrophoneSupport().canRecord}
-                  className={`px-8 py-4 text-lg font-medium rounded-lg transition-all ${
-                    isRecording
-                      ? "bg-red-600 hover:bg-red-700 text-white"
-                      : "bg-purple-600 hover:bg-purple-700 text-white disabled:bg-gray-400 disabled:cursor-not-allowed"
-                  }`}
+                  className={`px-8 py-4 text-lg font-medium rounded-lg transition-all ${isRecording
+                    ? "bg-red-600 hover:bg-red-700 text-white"
+                    : "bg-purple-600 hover:bg-purple-700 text-white disabled:bg-gray-400 disabled:cursor-not-allowed"
+                    }`}
                 >
                   <Mic className="w-5 h-5 mr-2" />
                   {isRecording ? "Stop Recording" : "Start Recording"}

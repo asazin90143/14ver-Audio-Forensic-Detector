@@ -18,6 +18,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <head>
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
         <style>{`
 html {
   font-family: ${GeistSans.style.fontFamily};
@@ -26,7 +27,7 @@ html {
 }
         `}</style>
       </head>
-      <body>
+      <body className="antialiased overflow-x-hidden">
         {children}
         <Analytics />
       </body>

@@ -319,8 +319,8 @@ export default function SonarView({ audioData }: SonarViewProps) {
             projected: project3D(x, y, z),
           }
         })
-        .filter((event) => event.projected.z > -perspective)
-        .sort((a, b) => b.projected.z - a.projected.z) // Sort by depth for proper rendering
+        .filter((event: any) => event.projected.z > -perspective)
+        .sort((a: any, b: any) => b.projected.z - a.projected.z) // Sort by depth for proper rendering
 
       soundEvents3D.forEach((event: any, index: number) => {
         const { projected } = event
@@ -555,11 +555,11 @@ export default function SonarView({ audioData }: SonarViewProps) {
 
   return (
     <div>
-      <div className="flex justify-between items-center mb-6">
-        <h2 className="text-2xl font-bold text-purple-600">Advanced Sonar Visualization</h2>
+      <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-3 mb-6">
+        <h2 className="text-xl sm:text-2xl font-bold text-purple-600">Advanced Sonar Visualization</h2>
 
         {/* View Mode Controls */}
-        <div className="flex space-x-2">
+        <div className="flex flex-wrap gap-2">
           <Button onClick={() => setViewMode("split")} variant={viewMode === "split" ? "default" : "outline"} size="sm">
             Split View
           </Button>
@@ -608,7 +608,7 @@ export default function SonarView({ audioData }: SonarViewProps) {
                 ref={canvas2DRef}
                 width={viewMode === "full2d" ? 800 : 600}
                 height={viewMode === "full2d" ? 600 : 400}
-                className="w-full border rounded-lg bg-gray-900"
+                className="w-full max-w-full border rounded-lg bg-gray-900 h-auto"
               />
               <p className="text-sm text-gray-600 mt-2 text-center">
                 Sound events plotted by time (angle) and frequency (distance from center)
@@ -633,9 +633,9 @@ export default function SonarView({ audioData }: SonarViewProps) {
                 ref={canvas3DRef}
                 width={viewMode === "full3d" ? 800 : 600}
                 height={viewMode === "full3d" ? 600 : 400}
-                className="w-full border rounded-lg bg-gray-900"
+                className="w-full max-w-full border rounded-lg bg-gray-900 h-auto"
               />
-              <div className="flex justify-between items-center mt-2">
+              <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-2 mt-2">
                 <p className="text-sm text-gray-600">3D visualization: Drag to rotate, scroll to zoom</p>
                 <div className="text-xs text-gray-500">
                   Zoom: {zoom3D.toFixed(1)}x | Rotation: {((rotationX * 180) / Math.PI).toFixed(0)}°,{" "}
@@ -743,8 +743,8 @@ export default function SonarView({ audioData }: SonarViewProps) {
                   <strong>3D Distance:</strong>{" "}
                   {Math.sqrt(
                     Math.pow(selectedEvent.frequency / 10, 2) +
-                      Math.pow(selectedEvent.decibels + 60, 2) +
-                      Math.pow(selectedEvent.time * 100, 2),
+                    Math.pow(selectedEvent.decibels + 60, 2) +
+                    Math.pow(selectedEvent.time * 100, 2),
                   ).toFixed(0)}{" "}
                   units
                 </p>
